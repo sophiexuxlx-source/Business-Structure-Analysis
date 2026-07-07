@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="app-title">业务结构决策建议系统</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </div>
+                <h2>Advisor Tool</h2>
+            </div>
+
+            <!-- Language Switcher Button Group -->
+            <div class="lang-selector-container margin-bottom-sm">
+                <button class="lang-toggle-btn" data-lang="en">EN</button>
+                <button class="lang-toggle-btn active" data-lang="zh">中文</button>
+            </div>
+
+            <!-- Theme Switcher Button Group -->
+            <div class="theme-selector-container margin-bottom-md">
+                <button class="theme-toggle-btn" data-theme="dark">🌙 Dark</button>
+                <button class="theme-toggle-btn active" data-theme="light">☀️ Light</button>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-btn" data-tab="roadmap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"></polygon>
+                        <line x1="9" y1="3" x2="9" y2="18"></line>
+                        <line x1="15" y1="6" x2="15" y2="21"></line>
+                    </svg>
+                    <span data-i18n="nav-roadmap">1. 阶段性路线图</span>
+                </button>
+                <button class="nav-btn active" data-tab="simulator">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="2" ry="2"></rect>
+                        <line x1="12" y1="18" x2="12" y2="12"></line>
+                        <line x1="16" y1="18" x2="16" y2="10"></line>
+                        <line x1="8" y1="18" x2="8" y2="14"></line>
+                    </svg>
+                    <span data-i18n="nav-simulator">2. 财务模拟器</span>
+                </button>
+                <button class="nav-btn" data-tab="crossborder">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"></path>
+                        <path d="M2 12H22"></path>
+                        <path d="M12 2C14.5013 4.73835 15.9228 8.29203 16 12C15.9228 15.708 14.5013 19.2616 12 22C9.49872 19.2616 8.07725 15.708 8 12C8.07725 8.29203 9.49872 4.73835 12 2Z"></path>
+                    </svg>
+                    <span data-i18n="nav-crossborder">3. 跨境税收</span>
+                </button>
+                <button class="nav-btn" data-tab="checklist">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4"></path>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                    <span data-i18n="nav-checklist">4. 试单清单</span>
+                </button>
+                <button class="nav-btn" data-tab="cpa-guide">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <span data-i18n="nav-cpa-guide">5. CPA 专业合规指南</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                <button class="btn btn-secondary text-xs" id="btn-export-html" style="padding: 0.5rem; display: none; font-size: 0.8rem; width: 100%;" data-i18n="btn-export">💾 导出自定义 HTML 文件</button>
+                <p class="text-secondary text-xs" id="sidebar-cpa-baseline" data-i18n="sidebar-cpa-baseline" data-text-en="Current Income: $100K CAD CPA" data-text-zh="当前年薪: 10万加元 CPA薪资">Current Income: $100K CAD CPA</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            
+            <!-- HEADER -->
+            <header class="main-header">
+                <div>
+                    <h1 data-i18n="header-title" data-text-en="Business Structure Decision Advisor" data-text-zh="业务结构决策与分析系统">Business Structure Decision Advisor</h1>
+                    <p class="subtitle text-secondary" data-i18n="header-subtitle" data-text-en="Transitioning from CPA Accountant to Solopreneur (Aluminum Niche Sales)" data-text-zh="从CPA会计师转型为独立创业者 (铝制品细分销售)">Transitioning from CPA Accountant to Solopreneur (Aluminum Niche Sales)</p>
+                </div>
+                <div class="user-badge">
+                    <div class="avatar">CPA</div>
+                    <div class="user-info">
+                        <span class="user-name" data-i18n="user-name">专业CPA会计师</span>
+                        <span class="user-role" data-i18n="user-role">加拿大 安大略省</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- TAB CONTAINER -->
+            <div class="tab-content-container">
+
+                <!-- TAB 1: ROADMAP -->
+                <section id="roadmap" class="tab-pane">
+                    <div class="pane-grid-one">
+                        <div class="card premium-card">
+                            <h2 class="card-title text-accent" data-i18n="roadmap-card-title" data-text-en="The &quot;Immediate Start&quot; Phased Strategy" data-text-zh="“立即启动”阶段性验证策略">The "Immediate Start" Phased Strategy</h2>
+                            <p class="margin-bottom-md" data-i18n="roadmap-card-desc" data-text-en="The most critical task is to validate customer demand. Setting up corporations, foreign trade accounts, and custom contracts can create friction. Below is the recommended operational sequence:" data-text-zh="最关键的任务是验证客户需求。建立公司、外贸账户和定制合同可能会产生摩擦。以下是推荐的操作顺序：">The most critical task is to validate customer demand. Setting up corporations, foreign trade accounts, and custom contracts can create friction. Below is the recommended operational sequence:</p>
+                            
+                            <!-- Roadmap Flow Chart -->
+                            <div class="roadmap-flow">
+                                <div class="flow-step">
+                                    <div class="step-num">1</div>
+                                    <div class="step-content">
+                                        <h3 data-i18n="roadmap-step1-title" data-text-en="Phase 1: Sole Proprietorship / Agent" data-text-zh="阶段 1：个人独资企业 / 佣金代理人">Phase 1: Sole Proprietorship / Agent</h3>
+                                        <p data-text-en="&lt;strong data-i18n=&quot;roadmap-step1-oh&quot;&gt;Overhead:&lt;/strong&gt; $0 | &lt;strong data-i18n=&quot;roadmap-step1-time&quot;&gt;Time:&lt;/strong&gt; Instant" data-text-zh="&lt;strong data-i18n=&quot;roadmap-step1-oh&quot;&gt;Overhead:&lt;/strong&gt; $0 | &lt;strong data-i18n=&quot;roadmap-step1-time&quot;&gt;Time:&lt;/strong&gt; Instant"><strong data-i18n="roadmap-step1-oh">Overhead:</strong> $0 | <strong data-i18n="roadmap-step1-time">Time:</strong> Instant</p>
+                                        <ul>
+                                            <li data-i18n="roadmap-step1-li1" data-text-en="Use your personal legal name for the first 1-2 trial orders." data-text-zh="在前1-2笔测试性试单中直接使用您的个人法定名称。">Use your personal legal name for the first 1-2 trial orders.</li>
+                                            <li data-i18n="roadmap-step1-li2" data-text-en="或者作为国内公司的佣金制销售代表（Agent代理人）开展业务，跑通流程。" data-text-zh="或者作为国内公司的佣金制销售代表（Agent代理人）开展业务，跑通流程。">或者作为国内公司的佣金制销售代表（Agent代理人）开展业务，跑通流程。</li>
+                                            <li data-i18n="roadmap-step1-li3" data-text-en="Eliminates administrative friction (no corporate bank account, no tax filing overhead)." data-text-zh="消除行政摩擦（无需开设公司银行账户，无需公司税务年度申报）。">Eliminates administrative friction (no corporate bank account, no tax filing overhead).</li>
+                                        </ul>
+                                        <span class="badge badge-success" data-i18n="roadmap-step1-badge">可立即进入市场</span>
+                                    </div>
+                                </div>
+                                <div class="flow-connector">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <polyline points="19 12 12 19 5 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="flow-step">
+                                    <div class="step-num">2</div>
+                                    <div class="step-content">
+                                        <h3 data-i18n="roadmap-step2-title" data-text-en="Validation Gate (First Orders Completed)" data-text-zh="验证里程碑 (首批试单完成并收回货款)">Validation Gate (First Orders Completed)</h3>
+                                        <p data-i18n="roadmap-step2-desc" data-text-en="Collect customer feedback, confirm product margins, establish delivery times from China, and verify quality control." data-text-zh="收集最终客户反馈，确认产品真实毛利空间，跑通国内货厂发货时效，并验证质量控制流程。">Collect customer feedback, confirm product margins, establish delivery times from China, and verify quality control.</p>
+                                    </div>
+                                </div>
+                                <div class="flow-connector">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <polyline points="19 12 12 19 5 12"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="flow-step">
+                                    <div class="step-num">3</div>
+                                    <div class="step-content">
+                                        <h3 data-i18n="roadmap-step3-title" data-text-en="Phase 2: Incorporate (Canada Corp)" data-text-zh="阶段 2：成立公司进行规模化运营 (Canada Corp)">Phase 2: Incorporate (Canada Corp)</h3>
+                                        <p data-text-en="&lt;strong data-i18n=&quot;roadmap-step3-oh&quot;&gt;Overhead:&lt;/strong&gt; ~$200 - $1,000 / year | &lt;strong data-i18n=&quot;roadmap-step3-time&quot;&gt;Time:&lt;/strong&gt; 5-10 Days" data-text-zh="&lt;strong data-i18n=&quot;roadmap-step3-oh&quot;&gt;Overhead:&lt;/strong&gt; ~$200 - $1,000 / year | &lt;strong data-i18n=&quot;roadmap-step3-time&quot;&gt;Time:&lt;/strong&gt; 5-10 Days"><strong data-i18n="roadmap-step3-oh">Overhead:</strong> ~$200 - $1,000 / year | <strong data-i18n="roadmap-step3-time">Time:</strong> 5-10 Days</p>
+                                        <ul>
+                                            <li data-i18n="roadmap-step3-li1" data-text-en="Register a Canadian corporation (e.g. Ontario or Federal)." data-text-zh="正式注册加拿大联邦或省属有限公司（例如安大略省有限公司）。">Register a Canadian corporation (e.g. Ontario or Federal).</li>
+                                            <li data-i18n="roadmap-step3-li2" data-text-en="Isolate personal liability from trade transactions." data-text-zh="将个人财产与国际贸易风险有效隔离，规避连带责任。">Isolate personal liability from trade transactions.</li>
+                                            <li data-i18n="roadmap-step3-li3" data-text-en="Gain full ownership and control over customer lists." data-text-zh="完全掌握客户关系与谈判权，建立可出售的客户名录资产。">Gain full ownership and control over customer lists.</li>
+                                            <li data-i18n="roadmap-step3-li4" data-text-en="Set up corporate transfer pricing to optimize taxes with China." data-text-zh="合理规划公司间转移定价，优化中加双边整体税负。">Set up corporate transfer pricing to optimize taxes with China.</li>
+                                        </ul>
+                                        <span class="badge badge-warning" data-i18n="roadmap-step3-badge">规模扩张与核心税盾</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid-two-cols">
+                            <div class="card bg-glass">
+                                <h3 class="card-title text-accent" data-i18n="roadmap-comp-title" data-text-en="Comparison Summary" data-text-zh="不同组织形式对比摘要">Comparison Summary</h3>
+                                <div class="table-responsive">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th data-i18n="roadmap-th-criteria" data-text-en="Criteria" data-text-zh="对比维度">Criteria</th>
+                                                <th data-i18n="roadmap-th-p1" data-text-en="阶段 1: 佣金代表/个人独资" data-text-zh="阶段 1: 佣金代表/独资">阶段 1: 佣金代表/个人独资</th>
+                                                <th data-i18n="roadmap-th-p2" data-text-en="Phase 2: Corp (Distributor)" data-text-zh="阶段 2: 成立公司 (分销商)">Phase 2: Corp (Distributor)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td data-i18n="roadmap-td-setup" data-text-en="Setup Complexity" data-text-zh="设立复杂程度" id="auto-edit-22">设立复杂程度</td>
+                                                <td data-i18n="roadmap-td-setup-p1" data-text-en="None (Instant)" data-text-zh="极低 (立即开展)" id="auto-edit-23">极低 (立即开展)</td>
+                                                <td data-i18n="roadmap-td-setup-p2" data-text-en="Medium (1-2 weeks, bank account, business registration)" data-text-zh="中等 (约1-2周，需开通公司账户、税务登记)" id="auto-edit-24">中等 (约1-2周，需开通公司账户、税务登记)</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-i18n="roadmap-td-ctrl" data-text-en="Contracts" data-text-zh="合同" id="auto-edit-25">客户关系掌控力</td>
+                                                <td data-i18n="roadmap-td-ctrl-p1" data-text-en="Low (Customers often belong to home company)" data-text-zh="较低 (客户实际属于国内供应商)" id="auto-edit-26">较低 (客户实际属于国内供应商)</td>
+                                                <td data-i18n="roadmap-td-ctrl-p2" data-text-en="High (You hold contracts, cross-sell rights, and list)" data-text-zh="极高 (您持有合同、分销权与长期客户名册)" id="auto-edit-27">极高 (您持有合同、分销权与长期客户名册)</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-i18n="roadmap-td-shield" data-text-en="CRA Audit/Tax Shield" data-text-zh="税盾与CRA合规" id="auto-edit-28">税盾与CRA合规</td>
+                                                <td data-i18n="roadmap-td-shield-p1" data-text-en="Weak (Profits add directly to personal tax bracket)" data-text-zh="较弱 (利润100%并入您的个人所得税表计税)" id="auto-edit-29">较弱 (利润100%并入您的个人所得税表计税)</td>
+                                                <td data-i18n="roadmap-td-shield-p2" data-text-en="Strong (Tax deferral, small business rate ~12.2%)" data-text-zh="极强 (利润留存享受小企业优惠税率约12.2%)" id="auto-edit-30">极强 (利润留存享受小企业优惠税率约12.2%)</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-i18n="roadmap-td-liab" data-text-en="Liability Exposure" data-text-zh="法律诉讼风险" id="auto-edit-31">法律诉讼风险</td>
+                                                <td data-i18n="roadmap-td-liab-p1" data-text-en="High (Personal assets exposed to trade disputes)" data-text-zh="较高 (个人资产对贸易纠纷承担无限责任)" id="auto-edit-32">较高 (个人资产对贸易纠纷承担无限责任)</td>
+                                                <td data-i18n="roadmap-td-liab-p2" data-text-en="Low (Limited to corporate assets)" data-text-zh="极低 (仅以公司出资额为限承担有限责任)" id="auto-edit-33">极低 (仅以公司出资额为限承担有限责任)</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-i18n="roadmap-td-cb" data-text-en="Cross-Border Flex" data-text-zh="跨境结算灵活性" id="auto-edit-34">跨境结算灵活性</td>
+                                                <td data-i18n="roadmap-td-cb-p1" data-text-en="Limited (Standard personal bank accounts)" data-text-zh="受限 (个人外汇收支及发票管理较严格)" id="auto-edit-35">受限 (个人外汇收支及发票管理较严格)</td>
+                                                <td data-i18n="roadmap-td-cb-p2" data-text-en="High (Corporate transfer pricing, FX accounts)" data-text-zh="极高 (可灵活利用转移定价、公司间往来款)" id="auto-edit-36">极高 (可灵活利用转移定价、公司间往来款)</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="card bg-glass flex-column justify-between">
+                                <div>
+                                    <h3 class="card-title text-accent" data-i18n="roadmap-why-title" data-text-en="Setup Complexity" data-text-zh="设立复杂程度">Setup Complexity</h3>
+                                    <div class="feature-item">
+                                        <div class="feature-icon">💰</div>
+                                        <div class="feature-text">
+                                            <h4 data-i18n="roadmap-why-item1-title" data-text-en="None (Instant)" data-text-zh="极低 (立即开展)">None (Instant)</h4>
+                                            <p data-i18n="roadmap-why-item1-desc" data-text-en="Medium (1-2 weeks, bank account, business registration)" data-text-zh="中等 (约1-2周，需开通公司账户、税务登记)">Medium (1-2 weeks, bank account, business registration)</p>
+                                        </div>
+                                    </div>
+                                    <div class="feature-item">
+                                        <div class="feature-icon">🇨🇳</div>
+                                        <div class="feature-text">
+                                            <!-- BILINGUAL EDITABLE ELEMENT 1 & 2 -->
+                                            <h4 id="edit-china-tax-title" data-text-en="Chinese Tax Planning" data-text-zh="中方税务筹划">Chinese Tax Planning</h4>
+                                            <p id="edit-china-tax-desc" data-text-en="This is a strategic competitive advantage. You can work with the Chinse home company to plan the tax to maximizing Chinese VAT export rebates and managing transfer prices. Having a Canadian Corporation makes implementing these transfer pricing strategies significantly easier and more professional." data-text-zh="这是一项关键的战略竞争优势。您可以与国内总公司配合，共同规划进出口业务，从而最大化国内增值税出口退税，并合理管理双边转移定价。拥有加拿大公司可以让您在落地这些转移定价策略时更加合规、专业且易于操作。">This is a strategic competitive advantage. You can work with the Chinse home company to plan the tax to maximizing Chinese VAT export rebates and managing transfer prices. Having a Canadian Corporation makes implementing these transfer pricing strategies significantly easier and more professional.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary margin-top-md" onclick="document.querySelector('[data-tab=simulator]').click()" data-i18n="roadmap-btn-next">进行财务模拟器测算 →</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: FINANCIAL SIMULATOR -->
+                <section id="simulator" class="tab-pane active">
+                    <div class="simulator-layout">
+                        <!-- Left Panel: Inputs -->
+                        <div class="input-panel card bg-glass">
+                            <h2 class="card-title text-accent" data-i18n="sim-card-title" data-text-en="Held between customer and Canadian company" data-text-zh="极高 (您持有合同、分销权与长期客户名册)">Held between customer and Canadian company</h2>
+                            
+                            <div class="input-section">
+                                <h3 class="section-title" data-i18n="sim-sec-baseline" data-text-en="CRA Audit/Tax Shield" data-text-zh="税盾与CRA合规">CRA Audit/Tax Shield</h3>
+                                <div class="form-group">
+                                    <label for="input-cpa-salary" data-i18n="sim-cpa-salary" data-text-en="Weak (Profits add directly to personal tax bracket)" data-text-zh="较弱 (利润100%并入您的个人所得税表计税)">Weak (Profits add directly to personal tax bracket)</label>
+                                    <div class="input-with-label">
+                                        <span>$</span>
+                                        <input type="number" id="input-cpa-salary" value="100000" step="5000">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="input-section">
+                                <h3 class="section-title" data-i18n="sim-sec-projections" data-text-en="Strong (Tax deferral, small business rate ~12.2%)" data-text-zh="极强 (利润留存享受小企业优惠税率约12.2%)">Strong (Tax deferral, small business rate ~12.2%)</h3>
+                                <div class="form-group">
+                                    <div class="label-row">
+                                        <label for="slider-sales" data-i18n="sim-gross-sales" data-text-en="Liability Exposure" data-text-zh="法律诉讼风险">Liability Exposure</label>
+                                        <span id="val-sales" class="slider-val">$300,000</span>
+                                    </div>
+                                    <input type="range" id="slider-sales" min="10000" max="1000000" step="10000" value="300000">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <div class="label-row">
+                                        <label for="slider-margin" data-i18n="sim-profit-margin" data-text-en="High (Personal assets exposed to trade disputes)" data-text-zh="较高 (个人资产对贸易纠纷承担无限责任)">High (Personal assets exposed to trade disputes)</label>
+                                        <span id="val-margin" class="slider-val">40%</span>
+                                    </div>
+                                    <input type="range" id="slider-margin" min="10" max="80" step="5" value="40">
+                                    <p class="help-text" data-i18n="sim-profit-margin-help" data-text-en="Low (Limited to corporate assets)" data-text-zh="极低 (仅以公司出资额为限承担有限责任)">Low (Limited to corporate assets)</p>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="label-row">
+                                        <label for="slider-expenses" data-i18n="sim-expenses" data-text-en="Cross-Border Flex" data-text-zh="跨境结算灵活性">Cross-Border Flex</label>
+                                        <span id="val-expenses" class="slider-val">5.0%</span>
+                                    </div>
+                                    <input type="range" id="slider-expenses" min="1" max="15" step="0.5" value="5">
+                                    <p class="help-text" data-i18n="sim-expenses-help" data-text-en="Limited (Standard personal bank accounts)" data-text-zh="受限 (个人外汇收支及发票管理较严格)">Limited (Standard personal bank accounts)</p>
+                                </div>
+                            </div>
+
+                            <div class="input-section">
+                                <h3 class="section-title" data-i18n="sim-sec-opt2" data-text-en="方案 2 (成为公司直属销售代表/员工)" data-text-zh="极高 (可灵活利用转移定价、公司间往来款)">方案 2 (成为公司直属销售代表/员工)</h3>
+                                <div class="form-group">
+                                    <div class="label-row">
+                                        <label for="slider-agent-base" data-i18n="sim-agent-base" data-text-en="国内公司保障底薪 (加元)" data-text-zh="国内公司保障底薪 (加元)">国内公司保障底薪 (加元)</label>
+                                        <span id="val-agent-base" class="slider-val">$80,000</span>
+                                    </div>
+                                    <input type="range" id="slider-agent-base" min="0" max="120000" step="5000" value="80000">
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="label-row">
+                                        <label for="slider-agent-comm" data-i18n="sim-agent-comm" data-text-en="Current CPA Gross Income is $100K" data-text-zh="提成比例 %">Current CPA Gross Income is $100K</label>
+                                        <span id="val-agent-comm" class="slider-val">8.33%</span>
+                                    </div>
+                                    <input type="range" id="slider-agent-comm" min="1" max="25" step="0.01" value="8.33">
+                                    <p class="help-text" data-i18n="sim-agent-comm-help" data-text-en="公司按您拉来的总订单金额给您个人计发的提成比例。" data-text-zh="公司按您拉来的总订单金额给您个人计发的提成比例。">公司按您拉来的总订单金额给您个人计发的提成比例。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Outputs -->
+                        <div class="output-panel">
+                            
+                            <!-- Dynamic Recommendation Banner -->
+                            <div id="recommendation-banner" class="banner banner-accent">
+                                <div class="banner-icon">🎯</div>
+                                <div class="banner-text"><h3 id="auto-edit-40">官方建议：注册并建立加拿大公司运作</h3>
+            <p id="auto-edit-41">在 $300,000 销售额下，公司化运营比作为雇员销售代表将多为您创造 <strong>$8,008 的净财富</strong>，并且这更利于您维系更紧密的客户关系，因为您可以立即响应他们的需求。</p></div>
+                            </div>
+
+                            <!-- Net Income Comparison Cards -->
+                            <div class="grid-three-cols margin-top-md">
+                                <div class="card metric-card">
+                                    <span class="metric-label" data-i18n="card-cpa-label">继续CPA会计职业</span>
+                                    <span class="metric-value" id="net-cpa">$77,750</span>
+                                    <span class="metric-desc" data-i18n="card-cpa-desc">工资扣除个税后净到手薪资</span>
+                                </div>
+                                <div class="card metric-card border-accent highlight-card">
+                                    <span class="metric-label" data-i18n="card-corp-label">阶段 2：加拿大公司分销商</span>
+                                    <span class="metric-value text-accent" id="net-corp">$88,582</span>
+                                    <span class="metric-desc" id="corp-tax-note">个人提取: $49,950 <br> 公司留存: $38,632</span>
+                                </div>
+                                <div class="card metric-card">
+                                    <span class="metric-label" data-i18n="card-emp-label">方案 2：销售雇员/提成代理</span>
+                                    <span class="metric-value" id="net-employee">$80,574</span>
+                                    <span class="metric-desc" data-i18n="card-emp-desc">底薪+提成 (扣除T4个人税后到手)</span>
+                                </div>
+                            </div>
+
+                            <!-- Visual Income Chart -->
+                            <div class="card bg-glass margin-top-md">
+                                <h3 class="card-title text-accent" data-i18n="chart-title" data-text-en="Net Take-Home Income vs. Annual Gross Sales" data-text-zh="个人净收益 vs. 年度总销售额变化曲线">Net Take-Home Income vs. Annual Gross Sales</h3>
+                                <div class="chart-container">
+                                    <svg id="income-chart" width="100%" height="250" viewBox="0 0 600 250" preserveAspectRatio="none"><line x1="60" y1="210" x2="570" y2="210" stroke="var(--grid-color)" stroke-width="1"></line><text x="50" y="214" fill="#64748b" font-size="10" text-anchor="end">$0k</text><line x1="60" y1="172" x2="570" y2="172" stroke="var(--grid-color)" stroke-width="1"></line><text x="50" y="176" fill="#64748b" font-size="10" text-anchor="end">$50k</text><line x1="60" y1="134" x2="570" y2="134" stroke="var(--grid-color)" stroke-width="1"></line><text x="50" y="138" fill="#64748b" font-size="10" text-anchor="end">$100k</text><line x1="60" y1="96" x2="570" y2="96" stroke="var(--grid-color)" stroke-width="1"></line><text x="50" y="100" fill="#64748b" font-size="10" text-anchor="end">$150k</text><line x1="60" y1="57.99999999999999" x2="570" y2="57.99999999999999" stroke="var(--grid-color)" stroke-width="1"></line><text x="50" y="61.99999999999999" fill="#64748b" font-size="10" text-anchor="end">$200k</text><line x1="60" y1="20" x2="570" y2="20" stroke="var(--grid-color)" stroke-width="1"></line><text x="50" y="24" fill="#64748b" font-size="10" text-anchor="end">$250k</text><line x1="60" y1="20" x2="60" y2="210" stroke="var(--grid-color)" stroke-width="1"></line><text x="60" y="228" fill="#64748b" font-size="10" text-anchor="middle">$10k</text><line x1="162" y1="20" x2="162" y2="210" stroke="var(--grid-color)" stroke-width="1"></line><text x="162" y="228" fill="#64748b" font-size="10" text-anchor="middle">$128k</text><line x1="264" y1="20" x2="264" y2="210" stroke="var(--grid-color)" stroke-width="1"></line><text x="264" y="228" fill="#64748b" font-size="10" text-anchor="middle">$246k</text><line x1="366" y1="20" x2="366" y2="210" stroke="var(--grid-color)" stroke-width="1"></line><text x="366" y="228" fill="#64748b" font-size="10" text-anchor="middle">$364k</text><line x1="468" y1="20" x2="468" y2="210" stroke="var(--grid-color)" stroke-width="1"></line><text x="468" y="228" fill="#64748b" font-size="10" text-anchor="middle">$482k</text><line x1="570" y1="20" x2="570" y2="210" stroke="var(--grid-color)" stroke-width="1"></line><text x="570" y="228" fill="#64748b" font-size="10" text-anchor="middle">$600k</text><path d="M 60 150.91000000000003 L 77 150.91000000000003 L 94 150.91000000000003 L 111 150.91000000000003 L 128 150.91000000000003 L 145 150.91000000000003 L 162 150.91000000000003 L 179 150.91000000000003 L 196 150.91000000000003 L 213 150.91000000000003 L 230 150.91000000000003 L 247 150.91000000000003 L 264 150.91000000000003 L 281 150.91000000000003 L 298 150.91000000000003 L 315 150.91000000000003 L 332 150.91000000000003 L 349 150.91000000000003 L 366 150.91000000000003 L 383 150.91000000000003 L 400 150.91000000000003 L 417 150.91000000000003 L 434 150.91000000000003 L 451 150.91000000000003 L 468 150.91000000000003 L 485 150.91000000000003 L 502 150.91000000000003 L 519 150.91000000000003 L 536 150.91000000000003 L 553 150.91000000000003 L 570 150.91000000000003" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,5"></path><path d="M 60 161.0340094 L 77 160.16869455333332 L 94 159.30337970666668 L 111 158.43806486 L 128 157.57275001333335 L 145 156.70743516666667 L 162 155.84212032000002 L 179 154.97680547333334 L 196 154.11149062666667 L 213 153.24617578 L 230 152.38086093333334 L 247 151.51554608666666 L 264 150.69844731199998 L 281 149.99374486133334 L 298 149.28904241066667 L 315 148.58433996000002 L 332 147.87963750933332 L 349 147.17493505866668 L 366 146.470232608 L 383 145.76553015733333 L 400 145.06082770666666 L 417 144.356125256 L 434 143.65142280533334 L 451 142.9467203546667 L 468 142.24201790400002 L 485 141.53731545333332 L 502 140.83261300266668 L 519 140.127910552 L 536 139.42320810133333 L 553 138.71850565066666 L 570 138.01380319999998" fill="none" stroke="#ef4444" stroke-width="2.5"></path><path d="M 60 210 L 77 210 L 94 207.16266666666667 L 111 201.184 L 128 195.88426666666666 L 145 191.10133333333332 L 162 186.3184 L 179 181.53546666666665 L 196 176.82701333333333 L 213 172.67184 L 230 167.58946666666665 L 247 162.34019733333332 L 264 157.09092800000002 L 281 151.84165866666666 L 298 146.59238933333333 L 315 141.34312 L 332 136.09385066666667 L 349 130.84458133333334 L 366 125.59531199999999 L 383 120.34604266666668 L 400 115.09677333333332 L 417 109.847504 L 434 104.59823466666667 L 451 99.34896533333331 L 468 94.09969600000001 L 485 88.85042666666664 L 502 83.6011573333333 L 519 78.35188799999999 L 536 73.10261866666667 L 553 67.85334933333328 L 570 62.604079999999996" fill="none" stroke="#0ea5e9" stroke-width="3"></path></svg>
+                                    <div class="chart-legend">
+                                        <div class="legend-item"><span class="legend-color color-cpa"></span><span data-i18n="legend-cpa">继续CPA本职工作</span></div>
+                                        <div class="legend-item"><span class="legend-color color-corp"></span><span data-i18n="legend-corp">成立加拿大公司运作 (分销商)</span></div>
+                                        <div class="legend-item"><span class="legend-color color-employee"></span><span data-i18n="legend-emp">做销售代理 (底薪+佣金模式)</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Break-down Data Table -->
+                            <div class="card bg-glass margin-top-md">
+                                <h3 class="card-title text-accent" data-i18n="table-title" data-text-en="Financial Breakdown" data-text-zh="财务收支明细对比">Financial Breakdown</h3>
+                                <div class="table-responsive">
+                                    <table class="data-table small-table">
+                                        <thead>
+                                            <tr>
+                                                <th data-i18n="table-th-item" data-text-en="Line Item" data-text-zh="对比项目">Line Item</th>
+                                                <th data-i18n="table-th-p1" data-text-en="Phase 1: Agent / Sole Prop" data-text-zh="阶段 1: 佣金代理/独资">Phase 1: Agent / Sole Prop</th>
+                                                <th data-i18n="table-th-p2" data-text-en="Phase 2: Canada Corp" data-text-zh="阶段 2: 成立加拿大公司">Phase 2: Canada Corp</th>
+                                                <th data-i18n="table-th-emp" data-text-en="Option 2: Sales Rep (Employee)" data-text-zh="方案 2: 直属销售人员 (T4)">Option 2: Sales Rep (Employee)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td data-i18n="table-td-revenue" data-text-en="Gross Business Revenues" data-text-zh="总营业收入 / 订单总额" id="auto-edit-63">总营业收入 / 订单总额</td>
+                                                <td id="td-prop-revenue">$300,000</td>
+                                                <td id="td-corp-revenue">$300,000</td>
+                                                <td id="td-emp-revenue">$300,000 (达成销售)</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-i18n="table-td-cogs" data-text-en="Business Costs / COGS" data-text-zh="销货成本 (COGS)" id="auto-edit-64">销货成本 (COGS)</td>
+                                                <td id="td-prop-cogs">-$180,000</td>
+                                                <td id="td-corp-cogs">-$180,000</td>
+                                                <td data-i18n="table-td-cogs-zero" data-text-en="$0 (Covered by company)" data-text-zh="$0 (由国内总公司直接承担)" id="auto-edit-65">$0 (由国内总公司直接承担)</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-i18n="table-td-expenses" data-text-en="Operating Expenses" data-text-zh="业务运营杂费" id="auto-edit-66">业务运营杂费</td>
+                                                <td id="td-prop-expenses">-$16,000</td>
+                                                <td id="td-corp-expenses">-$16,000</td>
+                                                <td data-i18n="table-td-exp-zero" data-text-en="$0 (Covered by company)" data-text-zh="$0 (由国内总公司直接承担)" id="auto-edit-67">$0 (由国内总公司直接承担)</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-text-en="&lt;strong data-i18n=&quot;table-td-corpnet&quot;&gt;Net Corporate Profit&lt;/strong&gt;" data-text-zh="&lt;strong data-i18n=&quot;table-td-corpnet&quot;&gt;Net Corporate Profit&lt;/strong&gt;" id="auto-edit-68"><strong data-i18n="table-td-corpnet">公司层面净利润</strong></td>
+                                                <td data-text-en="—" data-text-zh="—" id="auto-edit-69">—</td>
+                                                <td id="td-corp-net-profit" class="text-accent">$104,000</td>
+                                                <td data-text-en="—" data-text-zh="—" id="auto-edit-70">—</td>
+                                            </tr>
+                                            <tr class="divider-row">
+                                                <td colspan="4" data-i18n="table-divider-tax" data-text-en="Taxation Layer" data-text-zh="税收扣除层级" id="auto-edit-71">税收扣除层级</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-i18n="table-td-corptax" data-text-en="Corporate Income Tax (SBD)" data-text-zh="加国公司税 (享受小企业税率)" id="auto-edit-72">加国公司税 (享受小企业税率)</td>
+                                                <td data-text-en="$0" data-text-zh="$0" id="auto-edit-73">$0</td>
+                                                <td id="td-corp-tax">-$12,688</td>
+                                                <td data-text-en="$0" data-text-zh="$0" id="auto-edit-74">$0</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-i18n="table-td-perstaxable" data-text-en="Personal Taxable Income" data-text-zh="个人应纳税所得额" id="auto-edit-75">个人应纳税所得额</td>
+                                                <td id="td-prop-taxable">$104,000</td>
+                                                <td id="td-corp-taxable">$91,312 (分红基数)</td>
+                                                <td id="td-emp-taxable">$104,990</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-i18n="table-td-taxpaid" data-text-en="Personal Income Tax Paid" data-text-zh="个人所得税已缴纳" id="auto-edit-76">个人所得税已缴纳</td>
+                                                <td id="td-prop-tax">-$23,986</td>
+                                                <td id="td-corp-pers-tax">-$15,418 (综合折算)</td>
+                                                <td id="td-emp-tax">-$24,416</td>
+                                            </tr>
+                                            <tr class="highlight-row">
+                                                <td data-text-en="&lt;strong data-i18n=&quot;table-td-nettotal&quot;&gt;Total Net Take-Home&lt;/strong&gt;" data-text-zh="&lt;strong data-i18n=&quot;table-td-nettotal&quot;&gt;Total Net Take-Home&lt;/strong&gt;" id="auto-edit-77"><strong data-i18n="table-td-nettotal">总净到手财富 (个人到手 + 公司留存)</strong></td>
+                                                <td id="td-prop-net" class="font-bold">$80,014</td>
+                                                <td id="td-corp-net" class="font-bold text-accent">$88,582</td>
+                                                <td id="td-emp-net" class="font-bold">$80,574</td>
+                                            </tr>
+                                            <tr>
+                                                <td data-text-en="Relation to customers" data-text-zh="与客户关系" id="auto-edit-78"><strong data-i18n="table-td-control">与客户关系</strong></td>
+                                                <td data-i18n="table-td-control-low" data-text-en="Direct" data-text-zh="直接" id="auto-edit-79">直接</td>
+                                                <td class="text-success font-bold" data-i18n="table-td-control-high" data-text-en="Direct" data-text-zh="直接" id="auto-edit-80">直接</td>
+                                                <td data-i18n="table-td-control-none" data-text-en="Indirect" data-text-zh="间接" id="auto-edit-81">间接</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: CROSS-BORDER TAX -->
+                <section id="crossborder" class="tab-pane">
+                    <div class="pane-grid-one">
+                        <div class="card premium-card">
+                            <h2 class="card-title text-accent" data-i18n="cb-card-title" data-text-en="China-Canada Transfer Pricing &amp;amp; VAT Rebate Optimizer" data-text-zh="中加跨国转移定价与出口退税优化器">China-Canada Transfer Pricing &amp; VAT Rebate Optimizer</h2>
+                            
+                            <!-- BILINGUAL EDITABLE ELEMENT 3 -->
+                            <p class="margin-bottom-md" id="edit-optimizer-desc" data-text-en="The knowledge of the State Administration of Taxation (SAT) in China can help to structure the import pricing to minimize global tax liability and unlock VAT export rebates. Adjust the pricing sliders below to see how profit shifts between jurisdictions." data-text-zh="借助中国国家税务总局 (SAT) 的政策规定，合理规划进口申报价格能够最大程度地降低双边整体税负，并解锁增值税出口退税。调整下方的定价滑块，查看利润在中加两地之间的转移和变化。">The knowledge of the State Administration of Taxation (SAT) in China can help to structure the import pricing to minimize global tax liability and unlock VAT export rebates. Adjust the pricing sliders below to see how profit shifts between jurisdictions.</p>
+                            
+                            <div class="crossborder-grid">
+                                <!-- Cross border controls -->
+                                <div class="cross-border-controls">
+                                    <h3 class="section-title" data-i18n="cb-sec-title" data-text-en="Trade &amp;amp; Tax Rates" data-text-zh="国际贸易条件与税率">Trade &amp; Tax Rates</h3>
+                                    
+                                    <div class="form-group">
+                                        <div class="label-row">
+                                            <label for="slider-china-cost" data-i18n="cb-china-cost" data-text-en="China Production Cost (FOB China - CAD)" data-text-zh="国内生产成本 (FOB中国离岸价 - 折合加元)">China Production Cost (FOB China - CAD)</label>
+                                            <span id="val-china-cost" class="slider-val">$30.00</span>
+                                        </div>
+                                        <input type="range" id="slider-china-cost" min="10" max="80" step="1" value="30">
+                                        <p class="help-text" data-i18n="cb-china-cost-help" data-text-en="Direct manufacturing and packaging cost inside China per unit.&lt;div&gt;&lt;br&gt;&lt;/div&gt;" data-text-zh="国内工厂直接生产与内陆包装的总成本。">Direct manufacturing and packaging cost inside China per unit.<div><br></div></p><div><br></div><p data-text-en="" data-text-zh=""></p><div><br></div><p data-text-en="" data-text-zh=""></p><div><br></div><p data-text-en="" data-text-zh=""></p><div><br></div><p data-text-en="" data-text-zh=""></p>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="label-row">
+                                            <label for="slider-invoice-price" data-i18n="cb-invoice-price" data-text-en="Invoiced Price to Canada (Transfer Price - CAD)" data-text-zh="开给加拿大公司的发票价 (即转移定价 - 加元)">Invoiced Price to Canada (Transfer Price - CAD)</label>
+                                            <span id="val-invoice-price" class="slider-val">$45.00</span>
+                                        </div>
+                                        <input type="range" id="slider-invoice-price" min="20" max="90" step="1" value="45">
+                                        <p class="help-text" data-i18n="cb-invoice-price-help" data-text-en="The price the Chinese factory bills your Canadian entity. Adjusting this shifts profit between Canada and China." data-text-zh="国内供应商卖给您加拿大公司的申报单价。调整此价格可决定利润留在中加哪一侧。">The price the Chinese factory bills your Canadian entity. Adjusting this shifts profit between Canada and China.</p>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="label-row">
+                                            <label for="slider-china-vat" data-i18n="cb-china-vat" data-text-en="China VAT Export Rebate Rate %" data-text-zh="国内增值税出口退税率 %">China VAT Export Rebate Rate %</label>
+                                            <span id="val-china-vat" class="slider-val">13%</span>
+                                        </div>
+                                        <input type="range" id="slider-china-vat" min="0" max="17" step="1" value="13">
+                                        <p class="help-text" data-i18n="cb-china-vat-help" data-text-en="Chinese government rebate on exported aluminum goods. Maximizing this returns cash in China." data-text-zh="中国政府对出口铝制品的退税。提高此发票额可以在国内获得更多退税款。">Chinese government rebate on exported aluminum goods. Maximizing this returns cash in China.</p>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <div class="label-row">
+                                            <label for="slider-canada-sell" data-i18n="cb-canada-sell" data-text-en="Final Selling Price in Canada (CAD)" data-text-zh="加拿大本地最终售价 (加元)">Final Selling Price in Canada (CAD)</label>
+                                            <span id="val-canada-sell" class="slider-val">$100.00</span>
+                                        </div>
+                                        <input type="range" id="slider-canada-sell" min="40" max="250" step="5" value="100">
+                                        <p class="help-text" data-i18n="cb-canada-sell-help" data-text-en="Price paid by your Canadian customer per unit." data-text-zh="加拿大采购商支付给您公司的完税销售价格。">Price paid by your Canadian customer per unit.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Cross border outputs -->
+                                <div class="cross-border-visualizer flex-column justify-between">
+                                    <div class="visualizer-header">
+                                        <h3 class="section-title" data-i18n="cb-vis-title" data-text-en="Gross Business Revenues" data-text-zh="总营业收入 / 订单总额">Gross Business Revenues</h3>
+                                    </div>
+                                    
+                                    <!-- Flow visualization diagram -->
+                                    <div class="trade-flow-diagram">
+                                        <div class="flow-node">
+                                            <span class="node-label"><span data-i18n="cb-node-cn">🇨🇳 出口方 (中国工厂)</span></span>
+                                            <span class="node-profit text-warning" id="node-china-profit">+$17.10 / unit</span>
+                                            <span class="node-sub" id="cb-node-cn-sub" data-i18n="cb-node-cn-sub">利润 + 13% 出口退税</span>
+                                        </div>
+                                        <div class="flow-arrow">
+                                            <span><span data-i18n="cb-arrow-tp">报关发票价 (TP):</span> <strong id="tp-arrow-val">$45.00</strong></span>
+                                            <svg width="40" height="20" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2">
+                                                <line x1="0" y1="10" x2="35" y2="10"></line>
+                                                <polyline points="28 3 35 10 28 17"></polyline>
+                                            </svg>
+                                        </div>
+                                        <div class="flow-node">
+                                            <span class="node-label"><span data-i18n="cb-node-ca">🇨🇦 进口分销商 (加拿大公司)</span></span>
+                                            <span class="node-profit text-success" id="node-canada-profit">+$48.29 / unit</span>
+                                            <span class="node-sub" id="cb-node-ca-sub" data-i18n="cb-node-ca-sub">扣税及费用前分销利润</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="global-summary-box">
+                                        <h4 data-i18n="cb-sum-title" data-text-en="Business Costs / COGS" data-text-zh="销货成本 (COGS)">Business Costs / COGS</h4>
+                                        <div class="summary-row">
+                                            <span data-i18n="cb-sum-rev">加拿大销售售价:</span>
+                                            <span id="sum-unit-rev" class="font-bold">$100.00</span>
+                                        </div>
+                                        <div class="summary-row">
+                                            <span data-i18n="cb-sum-cn">中国出口端净毛利 (含退税):</span>
+                                            <span id="sum-china-margin" class="text-warning font-bold">$17.10</span>
+                                        </div>
+                                        <div class="summary-row">
+                                            <span data-i18n="cb-sum-ca">加拿大进口端毛利 (本地费用前):</span>
+                                            <span id="sum-canada-margin" class="text-success font-bold">$55.00</span>
+                                        </div>
+                                        <div class="summary-row border-top">
+                                            <span data-i18n="cb-sum-tax">中加两地总实缴税额:</span>
+                                            <span id="sum-global-tax" class="text-danger font-bold">$4.61</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="margin-top-sm text-center">
+                                        <button id="btn-toggle-cb-details" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                            <span id="lbl-toggle-details-text" data-i18n="cb-btn-show-details">📋 显示具体计算公式</span>
+                                        </button>
+                                    </div>
+
+                                    <div id="cb-details-panel" class="cb-details-container hidden" style="margin-top: 0.75rem;">
+                                        <div class="cb-details-card">
+                                            <h4 class="text-sm font-bold text-accent" data-i18n="cb-det-cn-title" style="margin-bottom: 0.35rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.02em;" data-text-en="$0 (Covered by company)" data-text-zh="$0 (由国内总公司直接承担)">$0 (Covered by company)</h4>
+                                            <div class="cb-formula-row">
+                                                <span data-i18n="cb-det-cn-pretax">1. 税前利润:</span>
+                                                <span id="det-cn-pretax-val" class="font-mono">$45.00 - $30.00 = $15.00</span>
+                                            </div>
+                                            <div class="cb-formula-row">
+                                                <span data-i18n="cb-det-cn-tax">2. 企业所得税 (25%):</span>
+                                                <span id="det-cn-tax-val" class="font-mono">$15.00 × 25% = $3.75</span>
+                                            </div>
+                                            <div class="cb-formula-row">
+                                                <span data-i18n="cb-det-cn-rebate">3. 出口退税额 (13%):</span>
+                                                <span id="det-cn-rebate-val" class="font-mono">$45.00 × 13% = $5.85</span>
+                                            </div>
+                                            <div class="cb-formula-row cb-formula-total">
+                                                <span data-i18n="cb-det-cn-net">中国净留存利润:</span>
+                                                <strong id="det-cn-net-val" class="text-warning">$15.00 - $3.75 + $5.85 = $17.10</strong>
+                                            </div>
+                                        </div>
+
+                                        <div class="cb-details-card" style="margin-top: 0.5rem;">
+                                            <h4 class="text-sm font-bold text-accent" data-i18n="cb-det-ca-title" style="margin-bottom: 0.35rem; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.02em;" data-text-en="Operating Expenses" data-text-zh="业务运营杂费">Operating Expenses</h4>
+                                            <div class="cb-formula-row">
+                                                <span data-i18n="cb-det-ca-pretax">1. 加国公司毛利:</span>
+                                                <span id="det-ca-pretax-val" class="font-mono">$100.00 - $45.00 = $55.00</span>
+                                            </div>
+                                            <div class="cb-formula-row">
+                                                <span data-i18n="cb-det-ca-tax">2. 加国公司税 (12.2%):</span>
+                                                <span id="det-ca-tax-val" class="font-mono">$55.00 × 12.2% = $6.71</span>
+                                            </div>
+                                            <div class="cb-formula-row cb-formula-total">
+                                                <span data-i18n="cb-det-ca-net">加拿大净留存利润:</span>
+                                                <strong id="det-ca-net-val" class="text-success">$55.00 - $6.71 = $48.29</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Advisory details -->
+                        <div class="card bg-glass">
+                            <h3 class="card-title text-accent" data-i18n="cb-guide-title" data-text-en="Transfer Pricing Strategy Guide" data-text-zh="跨境贸易转移定价策略指南">Transfer Pricing Strategy Guide</h3>
+                            <div class="grid-two-cols gap-md">
+                                <div>
+                                    <h4 class="text-warning" data-i18n="cb-guide-a-title" data-text-en="Scenario A: Shifting Profit to China" data-text-zh="场景 A：利润倾斜至中国（做高发票价）">Scenario A: Shifting Profit to China</h4>
+                                    <p class="text-sm margin-bottom-sm" data-i18n="cb-guide-a-how" data-text-en="How: Invoice the Canadian corporation at a higher transfer price (e.g. $70 instead of $45)." data-text-zh="方法：国内工厂以较高的报关发票价格卖给加拿大公司（例如发票开 $70 而不是 $45）。">How: Invoice the Canadian corporation at a higher transfer price (e.g. $70 instead of $45).</p>
+                                    <p class="text-sm" data-i18n="cb-guide-a-desc" data-text-en="Advantage: Maximizes the base value for the Chinese VAT Export Rebate and utilizes potentially lower effective tax rates if the Chinese entity qualifies for specialized local export incentives. Highly beneficial if you need to keep capital in RMB to pay suppliers or fund factory operations directly." data-text-zh="优势：直接放大了中国出口退税的计算基数，并且可以利用中国对高新技术企业或符合小微企业标准的所得税优惠率。适合国内需要留存资金扩大生产、或者人民币对加元走势有利的时期。">Advantage: Maximizes the base value for the Chinese VAT Export Rebate and utilizes potentially lower effective tax rates if the Chinese entity qualifies for specialized local export incentives. Highly beneficial if you need to keep capital in RMB to pay suppliers or fund factory operations directly.</p>
+                                </div>
+                                <div>
+                                    <h4 class="text-success" data-i18n="cb-guide-b-title" data-text-en="Scenario B: Shifting Profit to Canada" data-text-zh="场景 B：利润保留在加拿大（做低发票价）">Scenario B: Shifting Profit to Canada</h4>
+                                    <p class="text-sm margin-bottom-sm" data-i18n="cb-guide-b-how" data-text-en="How: Invoice the Canadian corporation at a lower transfer price closer to production cost (e.g. $35)." data-text-zh="方法：国内工厂以接近实际生产成本的低发票价报关给加拿大（例如发票开 $35）。">How: Invoice the Canadian corporation at a lower transfer price closer to production cost (e.g. $35).</p>
+                                    <p class="text-sm" data-i18n="cb-guide-b-desc" data-text-en="Advantage: Places the majority of the profit in your Canadian Corporation, where active business income is taxed at only 12.2% under the Small Business Deduction. Ideal if you want to accumulate CAD, reinvest in Canadian operations, or pay dividends/salary to yourself in Canada." data-text-zh="优势：把主要利润留在加拿大有限公司中。加拿大有限公司 active business 在小微企业减免额度内仅按 12.2% 征税，适合用于积累加元、在当地建立库存、或在加拿大发放个人薪资与分红。">Advantage: Places the majority of the profit in your Canadian Corporation, where active business income is taxed at only 12.2% under the Small Business Deduction. Ideal if you want to accumulate CAD, reinvest in Canadian operations, or pay dividends/salary to yourself in Canada.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- BILINGUAL EDITABLE ELEMENT 4 -->
+                            <div class="alert alert-important margin-top-md">
+                                <div class="alert-icon">⚠️</div>
+                                <div class="alert-body" id="edit-compliance-alert" data-text-en="&lt;strong&gt;CRA &amp;amp; SAT Compliance (Arm's Length Principle):&lt;/strong&gt; Both tax agencies require transfer pricing to reflect &quot;arm's length&quot; transactions. The tax expertise will be crucial to justify the transfer price through comparable transactions (e.g. documenting that the margins align with standard industry distributor agreements)." data-text-zh="CRA和SAT合规（公平交易原则） ：两家税务机构都要求转让定价反映“公平交易”。税务专业知识对于通过可比交易证明转让价格的合理性至关重要（例如，记录利润符合标准的行业分销商协议）。"><strong>CRA &amp; SAT Compliance (Arm's Length Principle):</strong> Both tax agencies require transfer pricing to reflect "arm's length" transactions. The tax expertise will be crucial to justify the transfer price through comparable transactions (e.g. documenting that the margins align with standard industry distributor agreements).</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: TRIAL ORDER CHECKLIST -->
+                <section id="checklist" class="tab-pane">
+                    <div class="pane-grid-one">
+                        <div class="card premium-card">
+                            <div class="flex-row justify-between align-center margin-bottom-md">
+                                <div>
+                                    <h2 class="card-title text-accent" data-i18n="chk-card-title" data-text-en="Personal Taxable Income" data-text-zh="个人应纳税所得额">Personal Taxable Income</h2>
+                                    <p class="subtitle text-secondary" data-i18n="chk-card-desc" data-text-en="Personal Income Tax Paid" data-text-zh="个人所得税已缴纳">Personal Income Tax Paid</p>
+                                </div>
+                                <div class="progress-container">
+                                    <span class="progress-text" id="progress-percent">0% Completed</span>
+                                    <div class="progress-bar-bg">
+                                        <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="checklist-category">
+                                <h3 class="category-title text-warning" data-i18n="chk-step1" data-text-en="&lt;strong data-i18n=&quot;table-td-nettotal&quot;&gt;Total Net Take-Home&lt;/strong&gt;" data-text-zh="&lt;strong data-i18n=&quot;table-td-nettotal&quot;&gt;Total Net Take-Home&lt;/strong&gt;"><strong data-i18n="table-td-nettotal">Total Net Take-Home</strong></h3>
+                                <div class="checklist-items" id="category-1"><div class="checklist-item" data-id="1">
+            <input type="checkbox">
+            <div class="checklist-text">
+                <h4 data-text-en="&lt;strong data-i18n=&quot;table-td-control&quot;&gt;Relation to customers&lt;/strong&gt;" data-text-zh="与客户关系"><strong data-i18n="table-td-control">Relation to customers</strong></h4>
+                <p data-text-en="Direct" data-text-zh="直接">Direct</p>
+            </div>
+        </div><div class="checklist-item" data-id="2">
+            <input type="checkbox">
+            <div class="checklist-text">
+                <h4 data-text-en="Direct" data-text-zh="直接">Direct</h4>
+                <p data-text-en="Indirect" data-text-zh="间接">Indirect</p>
+            </div>
+        </div><div class="checklist-item" data-id="3">
+            <input type="checkbox">
+            <div class="checklist-text">
+                <h4 data-text-en="确立交货条款 (FOB 或 CIF)" data-text-zh="确立交货条款 (FOB 或 CIF)">确立交货条款 (FOB 或 CIF)</h4>
+                <p data-text-en="商定谁负责订舱海运至加拿大港口（FOB意为工厂送达国内码头，您负责后续海运及进口清关）。" data-text-zh="商定谁负责订舱海运至加拿大港口（FOB意为工厂送达国内码头，您负责后续海运及进口清关）。">商定谁负责订舱海运至加拿大港口（FOB意为工厂送达国内码头，您负责后续海运及进口清关）。</p>
+            </div>
+        </div></div>
+                            </div>
+
+                            <div class="checklist-category">
+                                <h3 class="category-title text-success" data-i18n="chk-step2" data-text-en="Indirect" data-text-zh="间接">Indirect</h3>
+                                <div class="checklist-items" id="category-2"><div class="checklist-item" data-id="4">
+            <input type="checkbox">
+            <div class="checklist-text">
+                <h4 data-text-en="免费申请个人商业登记号 (BN)" data-text-zh="免费申请个人商业登记号 (BN)">免费申请个人商业登记号 (BN)</h4>
+                <p data-text-en="Direct manufacturing and packaging cost inside China per unit." data-text-zh="在加拿大税局（CRA）官网上几分钟即可在线注册个人独资的BN商业号码。">Direct manufacturing and packaging cost inside China per unit.</p>
+            </div>
+        </div><div class="checklist-item" data-id="5">
+            <input type="checkbox">
+            <div class="checklist-text">
+                <h4 data-text-en="开通进出口商项目账户 (RM0001)" data-text-zh="开通进出口商项目账户 (RM0001)">开通进出口商项目账户 (RM0001)</h4>
+                <p data-text-en="在您的个人商业号BN下激活进出口代码（RM0001），这是海关清关时必须出具的进口税号。" data-text-zh="在您的个人商业号BN下激活进出口代码（RM0001），这是海关清关时必须出具的进口税号。">在您的个人商业号BN下激活进出口代码（RM0001），这是海关清关时必须出具的进口税号。</p>
+            </div>
+        </div><div class="checklist-item" data-id="6">
+            <input type="checkbox">
+            <div class="checklist-text">
+                <h4 data-text-en="自愿申请登记 GST/HST 消费税税号" data-text-zh="自愿申请登记 GST/HST 消费税税号">自愿申请登记 GST/HST 消费税税号</h4>
+                <p data-text-en="尽快登记，从而在报税时全额以 Input Tax Credit (ITC) 的形式退回清关时垫付的5%海关消费税。" data-text-zh="尽快登记，从而在报税时全额以 Input Tax Credit (ITC) 的形式退回清关时垫付的5%海关消费税。">尽快登记，从而在报税时全额以 Input Tax Credit (ITC) 的形式退回清关时垫付的5%海关消费税。</p>
+            </div>
+        </div></div>
+                            </div>
+
+                            <div class="checklist-category">
+                                <h3 class="category-title text-accent" data-i18n="chk-step3" data-text-en="Add Import/Export account (RM0001)" data-text-zh="Add Import/Export account (RM0001)">Add Import/Export account (RM0001)</h3>
+                                <div class="checklist-items" id="category-3"><div class="checklist-item" data-id="7">
+            <input type="checkbox">
+            <div class="checklist-text">
+                <h4 data-text-en="与国内工厂签署采购合同" data-text-zh="与国内工厂签署采购合同">与国内工厂签署采购合同</h4>
+                <p data-text-en="明确生产排产交期和付款节点（一般为30%订金启动生产，尾款70%凭发货提单放单）。" data-text-zh="明确生产排产交期和付款节点（一般为30%订金启动生产，尾款70%凭发货提单放单）。">明确生产排产交期和付款节点（一般为30%订金启动生产，尾款70%凭发货提单放单。</p>
+            </div>
+        </div><div class="checklist-item" data-id="8">
+            <input type="checkbox">
+            <div class="checklist-text">
+                <h4 data-text-en="锁定制品买家订单与定金" data-text-zh="锁定制品买家订单与定金">锁定制品买家订单与定金</h4>
+                <p data-text-en="锁定您的第一位加拿大本地B2B买家，并争取收取一定数额的定金，实现轻资产流转开工。" data-text-zh="锁定您的第一位加拿大本地B2B买家，并争取收取一定数额的定金，实现轻资产流转开工。">锁定您的第一位加拿大本地B2B买家，并争取收取一定数额的定金，实现轻资产流转开工。</p>
+            </div>
+        </div><div class="checklist-item" data-id="9">
+            <input type="checkbox">
+            <div class="checklist-text">
+                <h4 data-text-en="拟定简易加国销售合同" data-text-zh="拟定简易加国销售合同">拟定简易加国销售合同</h4>
+                <p data-text-en="书面明确货品规格参数、交货单价、完税交期和延迟交付的违约条款。" data-text-zh="书面明确货品规格参数、交货单价、完税交期和延迟交付的违约条款。">书面明确货品规格参数、交货单价、完税交期和延迟交付的违约条款。</p>
+            </div>
+        </div></div>
+                            </div>
+
+                            <div class="checklist-category">
+                                <h3 class="category-title text-danger" data-i18n="chk-step4" data-text-en="Collect buyer purchase order &amp;amp; deposit" data-text-zh="Collect buyer purchase order &amp;amp; deposit">Collect buyer purchase order &amp; deposit</h3>
+                                <div class="checklist-items" id="category-4"><div class="checklist-item" data-id="10">
+            <input type="checkbox">
+            <div class="checklist-text">
+                <h4 data-text-en="支付货款订金启动排产" data-text-zh="支付货款订金启动排产">支付货款订金启动排产</h4>
+                <p data-text-en="向国内工厂汇出30%电汇定金，确保汇款记录与出口申报形式发票一致。" data-text-zh="向国内工厂汇出30%电汇定金，确保汇款记录与出口申报形式发票一致。">向国内工厂汇出30%电汇定金，确保汇款记录与出口申报形式发票一致。</p>
+            </div>
+        </div><div class="checklist-item" data-id="11">
+            <input type="checkbox">
+            <div class="checklist-text">
+                <h4 data-text-en="正式委托专业清关报关行" data-text-zh="正式委托专业清关报关行">正式委托专业清关报关行</h4>
+                <p data-text-en="挑选并授权报关行（如Clearit或FedEx），提供您的RM0001号，以便货物到港时进行自动代理申报。" data-text-zh="挑选并授权报关行（如Clearit或FedEx），提供您的RM0001号，以便货物到港时进行自动代理申报。">挑选并授权报关行（如Clearit或FedEx），提供您的RM0001号，以便货物到港时进行自动代理申报。</p>
+            </div>
+        </div><div class="checklist-item" data-id="12">
+            <input type="checkbox">
+            <div class="checklist-text">
+                <h4 data-text-en="The Trial Order Blueprint" data-text-zh="试用订单蓝图">The Trial Order Blueprint</h4>
+                <p data-text-en="缴清关税和海关进口GST消费税，提货出港并安排货运送至客户仓库。" data-text-zh="缴清关税和海关进口GST消费税，提货出港并安排货运送至客户仓库。">缴清关税和海关进口GST消费税，提货出港并安排货运送至客户仓库。</p>
+            </div>
+        </div><div class="checklist-item" data-id="13">
+            <input type="checkbox">
+            <div class="checklist-text">
+                <h4 data-text-en="开出正式销售发票并回收合同尾款" data-text-zh="开出正式销售发票并回收合同尾款">开出正式销售发票并回收合同尾款</h4>
+                <p data-text-en="给加拿大客户发出正式销售发票，收回70%尾款资金，清算该笔试单的净现金流回报。" data-text-zh="给加拿大客户发出正式销售发票，收回70%尾款资金，清算该笔试单的净现金流回报。">给加拿大客户发出正式销售发票，收回70%尾款资金，清算该笔试单的净现金流回报。</p>
+            </div>
+        </div></div>
+                            </div>
+
+                            <div class="flex-row justify-end margin-top-md">
+                                <button class="btn btn-secondary" id="btn-reset-checklist" data-i18n="chk-btn-reset">重置试单清单进度</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 5: CPA STRATEGIC GUIDE -->
+                <section id="cpa-guide" class="tab-pane">
+                    <div class="pane-grid-one">
+                        <div class="card premium-card">
+                            <h2 class="card-title text-accent" data-i18n="guide-card-title" data-text-en="CPA-Focused Compliance & Structural Guide" data-text-zh="CPA 专业税务与财务合规指南">CPA-Focused Compliance & Structural Guide</h2>
+                            <p class="margin-bottom-md" data-i18n="guide-card-desc" data-text-en="As a professional accountant, you know the mechanics of bookkeeping and audit trails. However, for this international structure, pay close attention to these professional rules:" data-text-zh="作为专业会计师，您精通会计电算化与审计流程，这极大降低了设立公司的门槛。但在跨国架构中，请特别注意以下专业规则：">As a professional accountant, you know the mechanics of bookkeeping and audit trails. However, for this international structure, pay close attention to these professional rules:</p>
+                            
+                            <div class="grid-two-cols gap-md">
+                                <div class="compliance-box card bg-glass">
+                                    <h3 class="text-danger flex-row align-center">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="margin-right-sm">
+                                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                        </svg>
+                                        <span data-i18n="guide-psb-title">Personal Services Business (PSB) Risk</span>
+                                    </h3>
+                                    <p class="text-sm margin-top-sm" data-i18n="guide-psb-desc1" data-text-en="If you incorporate but only service a single Chinese supplier (and act like an employee under their direction), the CRA may classify your corporation as a Personal Services Business (PSB)." data-text-zh="如果您设立了有限公司，但实际运营只服务国内公司一家，没有其他客户，且工作性质 and 雇员一致，加拿大税局（CRA）会判定您的公司属于 **PSB (Personal Services Business)**。">If you incorporate but only service a single Chinese supplier (and act like an employee under their direction), the CRA may classify your corporation as a Personal Services Business (PSB).</p>
+                                    <ul class="text-xs margin-top-sm">
+                                        <li data-i18n="guide-psb-li1" data-text-en="Consequence: You lose the Small Business Deduction (SBD). Your corporate tax rate spikes to ~44.5% (Ontario), and you cannot deduct standard business expenses (travel, home office, etc.) other than your own salary." data-text-zh="税务惩罚：您将丧失小微企业税收减免（SBD），企业所得税率直接飙升至 ~44.5%（安大略省），且除了您个人的工资支出外，其他任何差旅、办公费用都不允许在公司税前列支扣除。">Consequence: You lose the Small Business Deduction (SBD). Your corporate tax rate spikes to ~44.5% (Ontario), and you cannot deduct standard business expenses (travel, home office, etc.) other than your own salary.</li>
+                                        <li data-i18n="guide-psb-li2" data-text-en="Mitigation Strategy: Ensure you operate as a Distributor (buying the aluminum products on your corporate account and selling them to the end client at a markup, holding stock/inventory risk) rather than a direct commission-only agent. Seek multiple clients over time to strengthen independent contractor status." data-text-zh="规避策略：确保您的公司扮演的是“分销商”角色（即自行承担货品所有权和库存风险，购进再卖出，而不是纯佣金代理人）。并逐渐扩展多方客户源，强化公司的独立承运状态。">Mitigation Strategy: Ensure you operate as a Distributor (buying the aluminum products on your corporate account and selling them to the end client at a markup, holding stock/inventory risk) rather than a direct commission-only agent. Seek multiple clients over time to strengthen independent contractor status.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="compliance-box card bg-glass">
+                                    <h3 class="text-success flex-row align-center">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="margin-right-sm">
+                                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                            <line x1="9" y1="9" x2="15" y2="15"></line>
+                                            <line x1="15" y1="9" x2="9" y2="15"></line>
+                                        </svg>
+                                        <span data-i18n="guide-gst-title">GST/HST Voluntary Registration</span>
+                                    </h3>
+                                    <p class="text-sm margin-top-sm" data-i18n="guide-gst-desc1" data-text-en="Canadian small traders do not have to register for GST/HST until global taxable revenues exceed $30,000 CAD in 4 consecutive calendar quarters." data-text-zh="在加拿大，如果连续4个季度内应税销售额不超过 $30,000 加元，被定义为小额交易商，不需要强制登记并收取销售税。">Canadian small traders do not have to register for GST/HST until global taxable revenues exceed $30,000 CAD in 4 consecutive calendar quarters.</p>
+                                    <ul class="text-xs margin-top-sm">
+                                        <li data-i18n="guide-gst-li1" data-text-en="Voluntary Registration: In your case, it is highly recommended to register immediately even for a trial order." data-text-zh="自愿登记：建议在进行第一单试单前就主动到CRA网站上注册并获得 GST/HST 账户。">Voluntary Registration: In your case, it is highly recommended to register immediately even for a trial order.</li>
+                                        <li data-i18n="guide-gst-li2" data-text-en="Why? Since you are importing goods from China, you will pay 5% GST at the border (Customs). If you are registered, you can claim 100% of this back as an Input Tax Credit (ITC), keeping cash flow clean. If unregistered, this GST becomes a sunk cost." data-text-zh="核心原因：您作为进口商将货物拉进加拿大海关时，边境服务局（CBSA）会向您征收 5% 的进口环节 GST。如果您登记了税号，就可以在以后的申报中全额申请 Input Tax Credit (ITC) 退税，把它收回来；如果不登记，这 5% 的海关消费税将直接变为无法收回的经营成本。">Why? Since you are importing goods from China, you will pay 5% GST at the border (Customs). If you are registered, you can claim 100% of this back as an Input Tax Credit (ITC), keeping cash flow clean. If unregistered, this GST becomes a sunk cost.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="card bg-glass margin-top-md">
+                                <h3 class="text-accent" data-i18n="guide-admin-title" data-text-en="Administrative Checklists for Import/Export" data-text-zh="中加国际贸易行政流程三大基石">Administrative Checklists for Import/Export</h3>
+                                <div class="grid-three-cols gap-md margin-top-sm">
+                                    <div class="admin-card">
+                                        <h4 data-i18n="guide-admin-c1-title" data-text-en="1. Business Number (BN)" data-text-zh="1. 加拿大商业注册号 (BN)">1. Business Number (BN)</h4>
+                                        <p class="text-xs" data-i18n="guide-admin-c1-desc" data-text-en="Obtained from the CRA (takes 10 mins). You will need this to register import accounts and GST/HST accounts." data-text-zh="由加拿大税局（CRA）核发统一商业标识，独资身份在线即可申请（需10分钟）。">Obtained from the CRA (takes 10 mins). You will need this to register import accounts and GST/HST accounts.</p>
+                                    </div>
+                                    <div class="admin-card">
+                                        <h4 data-i18n="guide-admin-c2-title" data-text-en="2. Import/Export Account (RM)" data-text-zh="2. 进出口账户编码 (RM0001)">2. Import/Export Account (RM)</h4>
+                                        <p class="text-xs" data-i18n="guide-admin-c2-desc" data-text-en="Add an import/export program account identifier (RM0001) to your Business Number. A customs broker requires this to clear your goods at the Canadian border." data-text-zh="在您的BN编号下激活进出口特殊账户代码（RM0001）。报关行代您在加拿大海关清关时必须出示此进出口账户代号。">Add an import/export program account identifier (RM0001) to your Business Number. A customs broker requires this to clear your goods at the Canadian border.</p>
+                                    </div>
+                                    <div class="admin-card">
+                                        <h4 data-i18n="guide-admin-c3-title" data-text-en="3. Customs Broker" data-text-zh="3. 专业报关行 (Customs Broker)">3. Customs Broker</h4>
+                                        <p class="text-xs" data-i18n="guide-admin-c3-desc" data-text-en="Appoint a broker (e.g. FedEx, UPS, or independent brokers like Clearit) to clear shipments. They manage the CBSA customs entry, duties, and GST payments." data-text-zh="指定一家加拿大报关代理商（如FedEx或Clearit）代理您办理清关。由他们统筹海关申报单、代缴关税和海关增值税。">Appoint a broker (e.g. FedEx, UPS, or independent brokers like Clearit) to clear shipments. They manage the CBSA customs entry, duties, and GST payments.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+
+
+</body></html>
