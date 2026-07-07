@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cleanupLocalStorageWarnings();
     initTheme();
     initLanguage();
+    initPasswordGate();
     initNavigation();
     initSimulator();
     initCrossBorder();
@@ -58,6 +59,11 @@ function cleanupLocalStorageWarnings() {
    ========================================================================= */
 const dictionary = {
     "en": {
+        "lock-title": "System Locked",
+        "lock-subtitle": "Enter password to access the decision advisory system",
+        "lock-remember": "Remember password (30 days)",
+        "lock-btn": "Unlock System",
+        "lock-error-wrong": "Incorrect password. Please try again.",
         "app-title": "Business Structure Decision Advisor",
         "nav-roadmap": "1. Phased Roadmap",
         "nav-simulator": "2. Financial Simulator",
@@ -219,6 +225,11 @@ const dictionary = {
         "guide-admin-c3-desc": "Appoint a broker (e.g. FedEx, UPS, or independent brokers like Clearit) to clear shipments. They manage the CBSA customs entry, duties, and GST payments."
     },
     "zh": {
+        "lock-title": "系统已锁定",
+        "lock-subtitle": "请输入密码以访问决策建议系统",
+        "lock-remember": "记住密码 (30天内免登录)",
+        "lock-btn": "解锁系统",
+        "lock-error-wrong": "密码错误，请重新输入。",
         "app-title": "业务结构决策建议系统",
         "nav-roadmap": "1. 阶段性路线图",
         "nav-simulator": "2. 财务模拟器",
@@ -500,6 +511,18 @@ function setLanguage(lang, updateUI = true) {
             el.innerHTML = defaultValue;
         }
     });
+
+    // Translate password input placeholder
+    const pwInput = document.getElementById('password-input');
+    if (pwInput) {
+        pwInput.placeholder = lang === 'zh' ? '输入密码' : 'Enter Password';
+    }
+
+    // Translate password error message if visible
+    const pwError = document.getElementById('password-error');
+    if (pwError && pwError.style.display !== 'none') {
+        pwError.textContent = dictionary[lang]["lock-error-wrong"] || 'Incorrect password.';
+    }
 
     // Translate checklist if initiated
     if (typeof renderChecklist === 'function' && currentChecklistData) {
@@ -1294,4 +1317,111 @@ function exportCustomizedHTML() {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
+}
+
+/* =========================================================================
+   9. PASSWORD PROTECTION LOGIC
+   ========================================================================= */
+function initPasswordGate() {
+    const gate = document.getElementById('password-gate');
+    const appContainer = document.querySelector('.app-container');
+    const form = document.getElementById('password-form');
+    const input = document.getElementById('password-input');
+    const toggleBtn = document.getElementById('password-toggle-visibility');
+    const rememberCheckbox = document.getElementById('password-remember');
+    const errorEl = document.getElementById('password-error');
+
+    if (!gate || !appContainer) return;
+
+    // SHA-256 hash of "Advisor2026"
+    const CORRECT_HASH = '3f36a6bf658ecf3c9d6765d9c274e0d08377d587b14f56adce8d5c7ae7834dac';
+
+    // Check storage for existing authorization token
+    const savedHash = localStorage.getItem('advisor-gate-auth') || sessionStorage.getItem('advisor-gate-auth');
+    if (savedHash === CORRECT_HASH) {
+        unlockApp(true);
+        return;
+    }
+
+    // Toggle password visibility
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            const isPassword = input.getAttribute('type') === 'password';
+            input.setAttribute('type', isPassword ? 'text' : 'password');
+            
+            if (isPassword) {
+                toggleBtn.classList.add('visible');
+                toggleBtn.innerHTML = `
+                    <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                    </svg>
+                `;
+            } else {
+                toggleBtn.classList.remove('visible');
+                toggleBtn.innerHTML = `
+                    <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                `;
+            }
+        });
+    }
+
+    // Handle authentication form submit
+    if (form) {
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const password = input.value;
+            if (!password) return;
+
+            errorEl.style.display = 'none';
+            errorEl.classList.remove('password-error-message'); // remove to trigger reflow for animation
+
+            try {
+                const hashed = await sha256(password);
+                if (hashed === CORRECT_HASH) {
+                    if (rememberCheckbox && rememberCheckbox.checked) {
+                        localStorage.setItem('advisor-gate-auth', hashed);
+                    } else {
+                        sessionStorage.setItem('advisor-gate-auth', hashed);
+                    }
+                    unlockApp(false);
+                } else {
+                    // Trigger reflow to restart shake animation
+                    void errorEl.offsetWidth;
+                    errorEl.classList.add('password-error-message');
+                    errorEl.textContent = dictionary[currentLang]["lock-error-wrong"] || 'Incorrect password.';
+                    errorEl.style.display = 'block';
+                    input.value = '';
+                    input.focus();
+                }
+            } catch (err) {
+                console.error('Password hashing failed:', err);
+                errorEl.textContent = 'Verification error. Please try again.';
+                errorEl.style.display = 'block';
+            }
+        });
+    }
+
+    async function sha256(message) {
+        const msgBuffer = new TextEncoder().encode(message);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function unlockApp(immediate = false) {
+        if (immediate) {
+            gate.style.display = 'none';
+            appContainer.style.display = 'flex';
+        } else {
+            gate.classList.add('unlocked');
+            appContainer.style.display = 'flex';
+            setTimeout(() => {
+                gate.style.display = 'none';
+            }, 500); // 500ms matches the CSS transition length
+        }
+    }
 }
